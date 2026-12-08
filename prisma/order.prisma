@@ -1,0 +1,18 @@
+model Order {
+  id             Int         @id @default(autoincrement())
+  orderGroupId Int
+  storeId       Int
+  total_price    Decimal     @db.Decimal(12, 2)
+  status         OrderStatus @default(pending)
+  delivered_at   DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  orderGroup OrderGroup @relation(fields: [orderGroupId], references: [id], onDelete: Restrict)
+  store      Store      @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  orderItems OrderItem[]
+
+  @@index([orderGroupId])
+  @@index([storeId])
+  @@map("orders")
+}

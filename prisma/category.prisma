@@ -1,0 +1,24 @@
+model Category {
+  id              Int             @id @default(autoincrement())
+  name            String
+  slug            String   @unique
+  description     String?
+  image           String?
+  image_id        String?
+  storeTypeId     Int
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  
+  
+  // Relations
+  storeType       StoreType       @relation(fields: [storeTypeId], references: [id], onDelete: Cascade)
+  storeCategories StoreCategory[]
+
+  products        Product[]
+
+//   products        Product[]
+//   storeCategories StoreCategory[]
+
+  @@unique([name, storeTypeId])
+  @@map("categories")
+}

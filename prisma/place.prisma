@@ -1,0 +1,16 @@
+model Place {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  latitude    Float?
+  longitude   Float?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  areas      Area[]
+  storeTypes PlaceStoreType[]
+  stores     Store[]
+  @@map("places")
+}

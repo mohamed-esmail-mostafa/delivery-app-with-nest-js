@@ -1,0 +1,33 @@
+model Product {
+  id                Int                @id @default(autoincrement())
+  name              String
+  slug              String            @unique
+  image             String?
+  image_id          String?
+  description       String?
+  price             Float?
+  on_sale           Boolean            @default(false)
+  sale_price        Float?
+  product_type      String?            @default("simple")
+  isActive         Boolean            @default(true)
+  isFeatured       Boolean            @default(false)
+  isAvailable      Boolean            @default(true)
+  storeId           Int
+  categoryId        Int
+  storeCategoryId   Int
+  createdAt         DateTime           @default(now())
+  updatedAt         DateTime           @updatedAt
+
+
+
+//   Relations
+  attributeValues   AttributeValue[]
+  productAttributes ProductAttribute[]
+  category          Category           @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  store             Store              @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  storeCategory     StoreCategory      @relation(fields: [storeCategoryId], references: [id], onDelete: Cascade)
+
+//   @@index([category_id], map: "products_category_id_fkey")
+//   @@index([store_id], map: "products_store_id_fkey")
+  @@map("products")
+}

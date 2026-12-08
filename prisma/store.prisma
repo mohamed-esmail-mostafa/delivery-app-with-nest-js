@@ -1,0 +1,51 @@
+model Store {
+  id          Int      @id @default(autoincrement())
+  storeTypeId Int
+  placeId     Int      @default(1)
+  userId      String   @unique
+  name        String
+  slug        String  @unique
+  address     String?
+  phone       String?
+  logo        String?
+  logo_id     String?
+  rating      Float?   @default(0)
+  isActive    Boolean  @default(false)
+  isVerified  Boolean  @default(false)
+  isFeatured  Boolean  @default(false)
+  latitude    Float?
+  longitude   Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  //   Relations
+  storeCategories StoreCategory[]
+  place           Place           @relation(fields: [placeId], references: [id])
+  storeType       StoreType       @relation(fields: [storeTypeId], references: [id])
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products        Product[]
+  orders           Order[]
+  @@map("stores")
+}
+
+model StoreCategory {
+  id          Int      @id @default(autoincrement())
+  storeId     Int
+  categoryId  Int
+  name        String
+  slug        String?  @unique
+  description String?
+  image       String?
+  image_id    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  //   Relations
+  store    Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  category Category  @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products Product[]
+
+  // @@id([storeId, categoryId])
+  @@unique([storeId, categoryId])
+  @@map("store_categories")
+}

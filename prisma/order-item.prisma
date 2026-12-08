@@ -1,0 +1,20 @@
+model OrderItem {
+  id       Int @id @default(autoincrement())
+  orderId Int
+
+  name     String
+  image    String?
+  price    Decimal @db.Decimal(12, 2)
+  quantity Int
+
+  attribute_name  String?
+  attribute_value String?
+  attribute_price Decimal? @db.Decimal(12, 2)
+
+  createdAt DateTime @default(now())
+  updatedAt       DateTime        @updatedAt
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  // @@index([orderId])
+  @@map("order_items")
+}

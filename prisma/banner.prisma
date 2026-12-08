@@ -1,0 +1,14 @@
+model banner {
+    id          Int      @id @default(autoincrement())
+    title       String
+    slug        String   @unique
+    content     String
+    image       String?
+    image_id    String?
+    link        String?
+    isPublished Boolean  @default(true)
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    @@map("banners")
+}

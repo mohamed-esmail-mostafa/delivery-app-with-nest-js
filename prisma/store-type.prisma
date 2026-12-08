@@ -1,0 +1,30 @@
+model StoreType {
+  id          Int      @id @default(autoincrement())
+  name_ar     String
+  name_en     String
+  slug        String   @unique
+  description String?
+  image       String?
+  image_id    String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  places     PlaceStoreType[]
+  categories Category[]
+  stores     Store[]
+
+  @@map("store_types")
+}
+
+model PlaceStoreType {
+  placeId     Int
+  storeTypeId Int
+  place       Place     @relation(fields: [placeId], references: [id])
+  storeType   StoreType @relation(fields: [storeTypeId], references: [id])
+
+  @@id([placeId, storeTypeId])
+  @@index([storeTypeId], map: "place_store_types_store_type_id_fkey")
+  @@map("place_store_types")
+}

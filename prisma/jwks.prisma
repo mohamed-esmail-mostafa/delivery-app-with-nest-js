@@ -1,0 +1,11 @@
+model Jwks {
+  id         String    @id
+  publicKey  String    @db.Text
+  privateKey String    @db.Text
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime?
+  alg        String?   @db.Text
+  crv        String?   @db.Text
+
+  @@map("jwks")
+}

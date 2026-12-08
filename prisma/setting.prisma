@@ -1,0 +1,22 @@
+model Setting {
+  id          Int     @id @default(autoincrement())
+  name_ar     String
+  name_en     String?
+  description String?
+
+  logo                String?
+  logo_id             String?
+  favicon             String?
+  favicon_id          String?
+  email               String?
+  phone               String?
+  address             String?
+  whatsapp            String?
+  maintenance_mode    Boolean  @default(false)
+  maintenance_message String?
+  order_extra_ratio   String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("settings")
+}
