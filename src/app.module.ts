@@ -13,6 +13,7 @@ import { StoreTypesModule } from './store-types/store-types.module';
 import { CategoriesModule } from './categories/categories.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { StoresModule } from './stores/stores.module';
+import { BannerModule } from './banner/banner.module';
 
 @Module({
   imports: [
@@ -34,6 +35,7 @@ import { StoresModule } from './stores/stores.module';
     CategoriesModule,
     CloudinaryModule,
     StoresModule,
+    BannerModule,
   ],
   controllers: [AppController],
   providers: [AppService],

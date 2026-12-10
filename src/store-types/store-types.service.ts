@@ -2,6 +2,7 @@ import { BadRequestException, Injectable, NotFoundException } from '@nestjs/comm
 import { CreateStoreTypeDto } from './dto/create-store-type.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { UpdateStoreTypeDto } from './dto/update-store-type.dto';
+import { generateSlug } from 'src/lib/slug';
 
 
 @Injectable()
@@ -16,6 +17,7 @@ export class StoreTypesService {
                 data: {
                     name_en: dto.name_en,
                     name_ar: dto.name_ar,
+                    slug:generateSlug(dto.name_ar),
                     description: dto.description,
                     image: dto.image,
                     image_id: dto.image_id,

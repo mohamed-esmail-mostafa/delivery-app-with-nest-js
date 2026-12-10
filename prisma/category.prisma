@@ -13,12 +13,7 @@ model Category {
   // Relations
   storeType       StoreType       @relation(fields: [storeTypeId], references: [id], onDelete: Cascade)
   storeCategories StoreCategory[]
-
   products        Product[]
-
-//   products        Product[]
-//   storeCategories StoreCategory[]
-
   @@unique([name, storeTypeId])
   @@map("categories")
 }

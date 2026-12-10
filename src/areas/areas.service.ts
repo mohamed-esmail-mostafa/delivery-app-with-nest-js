@@ -3,6 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateAreaDto } from './dto/create-area.dto';
 import { UpdateAreaDto } from './dto/update-area.dto';
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { generateSlug } from 'src/lib/slug';
 
 @Injectable()
 export class AreasService {
@@ -13,7 +14,13 @@ export class AreasService {
 
      async create(dto: CreateAreaDto) {
         const area = await this.prisma.area.create({
-            data: dto,
+            data: {
+               placeId:dto.placeId,
+               name:dto.name,
+               slug : generateSlug(dto.name),
+               area_code:dto.area_code ,
+               price:dto.price
+            },
         });
 
         return {
@@ -107,25 +114,30 @@ export class AreasService {
 
 
 
-    async update(id: number, dto: UpdateAreaDto) {
-        const area = await this.prisma.area.findUnique({
-            where: { id },
-        });
+   async update(id: number, dto: UpdateAreaDto) {
+    const area = await this.prisma.area.findUnique({
+        where: { id },
+    });
 
-        if (!area) {
-            throw new NotFoundException('Area not found');
-        }
-
-        const updated = await this.prisma.area.update({
-            where: { id },
-            data: dto,
-        });
-
-        return {
-            success: true,
-            data: updated,
-        };
+    if (!area) {
+        throw new NotFoundException('Area not found');
     }
+
+    const updated = await this.prisma.area.update({
+        where: { id },
+        data: {
+            ...dto,
+            ...(dto.name && {
+                slug: generateSlug(dto.name),
+            }),
+        },
+    });
+
+    return {
+        success: true,
+        data: updated,
+    };
+}
 
 
     async delete(id: number) {

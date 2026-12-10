@@ -198,35 +198,60 @@ export class StoresService {
     // }
 
 
-    async assignCategoriesToStore(
-    storeId: number,
-    categoryIds: number[],
-) {
-    const storeCategories = await this.prisma.$transaction(async (tx) => {
-        await tx.storeCategory.deleteMany({
-            where: { storeId },
-        });
+    async assignCategoriesToStore( storeId: number, categoryIds: number[] ) {
 
-        await tx.storeCategory.createMany({
-            data: categoryIds.map((categoryId) => ({
-                storeId,
-                categoryId,
-            })),
-            skipDuplicates: true,
-        });
+        const categories = await this.prisma.category.findMany({
+            where:{
+                id:{
+                    in:categoryIds
+                }
+            }
+        })
+        
+        const data = categories.map((category)=>({
+            storeId:storeId,
+            categoryId:category.id,
+            name:category.name,
+            image:category.image
+        }))
 
-        return tx.storeCategory.findMany({
-            where: { storeId },
-            include: {
-                category: true,
-            },
-        });
-    });
+        await this.prisma.storeCategory.createMany({
+            data
+        })
 
-    return {
-        success: true,
-        message: 'Categories assigned successfully',
-        data: storeCategories.map((item) => item.category),
-    };
-}
+
+        const storeCategories = await this.prisma.storeCategory.findMany({
+            where:{
+                storeId:storeId
+            }
+        })
+
+        // const storeCategories = await this.prisma.$transaction(async (tx) => {
+        //     await tx.storeCategory.deleteMany({
+        //         where: { storeId },
+        //     });
+
+        //     await tx.storeCategory.createMany({
+        //         data: categoryIds.map((categoryId) => ({
+        //             storeId,
+        //             categoryId,
+
+        //         })),
+        //         skipDuplicates: true,
+        //     });
+
+        //     return tx.storeCategory.findMany({
+        //         where: { storeId },
+        //         include: {
+        //             category: true,
+        //         },
+        //     });
+        // });
+
+        return {
+            success: true,
+            message: 'Categories assigned successfully',
+            data: storeCategories,
+        };
+    }
 }
