@@ -75,4 +75,4 @@ export function createAuth(prisma: PrismaClient) {
 }
 
 
-export const auth = createAuth({} as PrismaClient);
+// export const auth = createAuth({} as PrismaClient);

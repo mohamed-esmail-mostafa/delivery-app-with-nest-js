@@ -4,7 +4,7 @@ import { AppService } from './app.service';
 import { PrismaModule } from './prisma/prisma.module';
 import { PrismaService } from './prisma/prisma.service';
 import { AuthModule } from '@thallesp/nestjs-better-auth';
-import { createAuth } from './lib/auth';
+import {  createAuth } from './lib/auth';
 import { SettingsModule } from './settings/settings.module';
 import { ConfigModule } from '@nestjs/config';
 import { PlacesModule } from './places/places.module';
@@ -14,6 +14,7 @@ import { CategoriesModule } from './categories/categories.module';
 import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { StoresModule } from './stores/stores.module';
 import { BannerModule } from './banner/banner.module';
+import { UsersModule } from './users/users.module';
 
 @Module({
   imports: [
@@ -28,6 +29,7 @@ import { BannerModule } from './banner/banner.module';
         auth: createAuth(prisma),
       }),
     }),
+    
     SettingsModule,
     PlacesModule,
     AreasModule,
@@ -36,6 +38,7 @@ import { BannerModule } from './banner/banner.module';
     CloudinaryModule,
     StoresModule,
     BannerModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [AppService],

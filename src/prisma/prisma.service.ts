@@ -8,13 +8,14 @@ import { PrismaClient } from 'src/generated/prisma/client';
 @Injectable()
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
     constructor() {
+        const isProduction = process.env.NODE_ENV === 'production';
         const adapter = new PrismaMariaDb({
             host: process.env.DATABASE_HOST,
             port: Number(process.env.DATABASE_PORT),
             user: process.env.DATABASE_USER,
             password: process.env.DATABASE_PASSWORD,
             database: process.env.DATABASE_NAME,
-            ssl: true,
+            // ssl: true,
             connectionLimit: 5,
         });
         super({ adapter, log: ['info', 'warn', 'error'] });

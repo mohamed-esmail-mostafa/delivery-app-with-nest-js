@@ -41,6 +41,22 @@ export class PlacesService {
         };
 
 
+         if (dto.store_type_ids) {
+            const storeTypes = await this.prisma.storeType.findMany({
+                where: { id: { in: dto.store_type_ids } },
+            });
+
+            if (storeTypes.length !== dto.store_type_ids.length) {
+                throw new BadRequestException('Some store types not exist');
+            }
+
+            data.storeTypes = {
+                deleteMany: {},
+                create: dto.store_type_ids.map((id) => ({
+                    storeType: { connect: { id } },
+                })),
+            };
+        }
 
         const updated = await this.prisma.place.update({
             where: { id },
@@ -57,6 +73,7 @@ export class PlacesService {
     async findAll() {
         const places = await this.prisma.place.findMany({
             orderBy: { createdAt: 'desc' },
+            include: { storeTypes: { include: { storeType: true } } },
         });
         return {
             success: true,
