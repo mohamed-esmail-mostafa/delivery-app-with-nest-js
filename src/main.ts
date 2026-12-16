@@ -16,7 +16,8 @@ async function bootstrap() {
   }))
   // Enable Cors
   app.enableCors({
-    origin: ["http://localhost:3001" , "https://delivery-app-frontend-with-next-js.vercel.app/"],
+    origin: ["http://localhost:3001" , "https://delivery-app-frontend-with-next-js.vercel.app"],
+   
     credentials: true,
     methods: [
       "GET",
@@ -28,7 +29,8 @@ async function bootstrap() {
     ],
     allowedHeaders: [
       "Content-Type",
-      "Authorization"
+      "Authorization",
+      'Cookie',
     ]
   });
   await app.listen(process.env.PORT ?? 3000);
