@@ -3,6 +3,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateStoreDto } from './dto/create-store.dto';
 import { generateSlug } from 'src/lib/slug';
 import { UpdateStoreDto } from './dto/update-store.dto';
+import { paginate } from 'src/lib/paginate';
 
 @Injectable()
 export class StoresService {
@@ -43,13 +44,65 @@ export class StoresService {
 
 
 
-    async findAll(query: any) {
-        const page = Number(query.page ?? 1);
-        const limit = Number(query.limit ?? 10);
-        const search = query.search?.trim();
+   
+// async findAll(query: any) {
+//     const page = Math.max(1, Number(query.page) || 1);
+//     const limit = Math.min(100, Math.max(1, Number(query.limit) || 10));
+
+//     const search = query.search?.trim() || undefined;
+
+//     const where = search
+//         ? {
+//             OR: [
+//                 { name: { contains: search } },
+//                 { slug: { contains: search } },
+//                 { address: { contains: search } },
+//                 { phone: { contains: search } },
+//             ],
+//         }
+//         : {};
+
+//     const [data, total] = await this.prisma.$transaction([
+//         this.prisma.store.findMany({
+//             where,
+//             orderBy: [
+//                 { createdAt: 'desc' },
+//                 { id: 'desc' },
+//             ],
+//             skip: (page - 1) * limit,
+//             take: limit,
+//         }),
+
+//         this.prisma.store.count({ where }),
+//     ]);
+
+//     const totalPages = Math.ceil(total / limit);
+
+//     return {
+//         success: true,
+//         data,
+//         pagination: {
+//             total,
+//             page,
+//             limit,
+//             totalPages,
+//             hasNextPage: page < totalPages,
+//             hasPreviousPage: page > 1,
+//             nextPage: page < totalPages ? page + 1 : null,
+//             previousPage: page > 1 ? page - 1 : null,
+//         },
+//     };
+// }
 
 
-        const where = search ? {
+
+
+
+async findAll(query: any) {
+    const search = query.search?.trim() || undefined;
+
+    const where = search
+        ? {
             OR: [
                 { name: { contains: search } },
                 { slug: { contains: search } },
@@ -57,32 +110,28 @@ export class StoresService {
                 { phone: { contains: search } },
             ],
         }
-            : {};
-        const [stores, total] = await this.prisma.$transaction([
-            this.prisma.store.findMany({
-                where,
-                orderBy: {
-                    createdAt: 'desc',
-                },
-                // include: {
-                //     storeType: true,
-                //     user: true,
-                // },
-                skip: (page - 1) * limit,
-                take: limit,
-            }),
+        : {};
 
-            this.prisma.store.count({ where }),
-        ]);
+    return {
+        success: true,
+        ...(await paginate(
+            query,
+            ({ skip, take }) =>
+                this.prisma.store.findMany({
+                    where,
+                    orderBy: [
+                        { createdAt: 'desc' },
+                        { id: 'desc' },
+                    ],
+                    skip,
+                    take,
+                }),
+            () => this.prisma.store.count({ where }),
+        )),
+    };
+}
 
-        return {
-            success: true,
-            data: stores,
-            total,
-            page,
-            limit,
-        };
-    }
+
 
 
     async update(id: number, dto: UpdateStoreDto) {
