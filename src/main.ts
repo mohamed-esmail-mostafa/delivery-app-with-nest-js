@@ -16,7 +16,7 @@ async function bootstrap() {
   }))
   // Enable Cors
   app.enableCors({
-    origin: ["http://localhost:3001"],
+    origin: ["http://localhost:3001" , "https://delivery-app-frontend-with-next-js.vercel.app/"],
     credentials: true,
     methods: [
       "GET",
