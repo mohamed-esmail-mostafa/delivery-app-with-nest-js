@@ -13,7 +13,8 @@ export function createAuth(prisma: PrismaClient) {
 
         trustedOrigins: [
             "http://localhost:3001",
-            "http://localhost:3000"
+            "http://localhost:3000",
+            "https://delivery-app-frontend-with-next-js.vercel.app"
         ],
 
 
