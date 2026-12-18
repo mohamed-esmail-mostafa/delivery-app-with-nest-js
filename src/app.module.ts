@@ -15,6 +15,9 @@ import { CloudinaryModule } from './cloudinary/cloudinary.module';
 import { StoresModule } from './stores/stores.module';
 import { BannerModule } from './banner/banner.module';
 import { UsersModule } from './users/users.module';
+import { AttributesModule } from './attributes/attributes.module';
+import { ProductsModule } from './products/products.module';
+
 
 @Module({
   imports: [
@@ -39,6 +42,9 @@ import { UsersModule } from './users/users.module';
     StoresModule,
     BannerModule,
     UsersModule,
+    AttributesModule,
+    ProductsModule,
+    
   ],
   controllers: [AppController],
   providers: [AppService],

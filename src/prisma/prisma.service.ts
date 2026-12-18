@@ -15,7 +15,10 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
             user: process.env.DATABASE_USER,
             password: process.env.DATABASE_PASSWORD,
             database: process.env.DATABASE_NAME,
-            ssl: true,
+            // ssl: true,
+            ssl: !isProduction
+                ? false
+                : true,
             connectionLimit: 5,
             connectTimeout: 10000,
         });

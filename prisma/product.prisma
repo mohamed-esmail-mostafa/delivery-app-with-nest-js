@@ -26,8 +26,5 @@ model Product {
   category          Category           @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   store             Store              @relation(fields: [storeId], references: [id], onDelete: Cascade)
   storeCategory     StoreCategory      @relation(fields: [storeCategoryId], references: [id], onDelete: Cascade)
-
-//   @@index([category_id], map: "products_category_id_fkey")
-//   @@index([store_id], map: "products_store_id_fkey")
   @@map("products")
 }
