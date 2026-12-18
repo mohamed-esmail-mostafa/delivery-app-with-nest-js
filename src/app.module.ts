@@ -17,6 +17,7 @@ import { BannerModule } from './banner/banner.module';
 import { UsersModule } from './users/users.module';
 import { AttributesModule } from './attributes/attributes.module';
 import { ProductsModule } from './products/products.module';
+import { MediaModule } from './media/media.module';
 
 
 @Module({
@@ -44,6 +45,7 @@ import { ProductsModule } from './products/products.module';
     UsersModule,
     AttributesModule,
     ProductsModule,
+    MediaModule,
     
   ],
   controllers: [AppController],

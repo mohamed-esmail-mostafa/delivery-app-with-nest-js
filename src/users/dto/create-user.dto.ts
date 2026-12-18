@@ -4,16 +4,16 @@ import type { UserRole } from '../types/user-role.type';
 export class CreateUserDto {
   @IsString()
   @IsNotEmpty()
-  name: string;
+  name!: string;
 
   @IsEmail()
-  email: string;
+  email!: string;
 
   @IsString()
   @MinLength(8)
-  password: string;
+  password!: string;
 
   @IsOptional()
-  @IsIn(['user', 'admin'])
+  @IsIn(['user', 'admin' , 'vendor'])
   role?: UserRole;
 }

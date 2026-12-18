@@ -32,24 +32,18 @@ export class UsersService {
     async create(dto: CreateUserDto) {
         const role: UserRole = dto.role ?? 'user';
 
-        if (!['user', 'admin'].includes(role)) {
+        if (!['user', 'admin', 'vendor'].includes(role)) {
             throw new BadRequestException('Invalid user role');
         }
 
-        try {
-            return await this.auth.api.createUser({
-                body: {
-                    name: dto.name,
-                    email: dto.email,
-                    password: dto.password,
-                    role,
-                },
-            });
-        } catch (error) {
-            throw new BadRequestException(
-                error.message || 'Failed to create user',
-            );
-        }
+        return await this.auth.api.createUser({
+            body: {
+                name: dto.name,
+                email: dto.email,
+                password: dto.password,
+                role,
+            },
+        });
     }
 
 
@@ -134,37 +128,30 @@ export class UsersService {
         role: UserRole,
         headers: Headers,
     ) {
-        try {
-            return await this.auth.api.setRole({
+        return await this.auth.api.setRole({
                 headers,
                 body: {
                     userId: id,
                     role,
                 },
             });
-        } catch (error) {
-            throw new BadRequestException(
-                error.message || 'Failed to update user role',
-            );
-        }
     }
 
 
     async update(
-        id: string, 
+        id: string,
         dto: UpdateUserDto,
         headers: Record<string, string | string[] | undefined>,
     ) {
-        try {
-            const authHeaders = new Headers();
+        const authHeaders = new Headers();
 
-        for (const [key, value] of Object.entries(headers)) {
-            if (typeof value === 'string') {
-                authHeaders.set(key, value);
-            } else if (Array.isArray(value)) {
-                authHeaders.set(key, value.join(', '));
+            for (const [key, value] of Object.entries(headers)) {
+                if (typeof value === 'string') {
+                    authHeaders.set(key, value);
+                } else if (Array.isArray(value)) {
+                    authHeaders.set(key, value.join(', '));
+                }
             }
-        }
 
             return await this.auth.api.adminUpdateUser({
                 headers: authHeaders,
@@ -173,12 +160,6 @@ export class UsersService {
                     data: { ...dto },
                 },
             });
-        } catch (error) {
-            console.error('Better Auth update error:', error);
-            throw new BadRequestException(
-                error.message || 'Failed to update user',
-            );
-        }
     }
 
 
