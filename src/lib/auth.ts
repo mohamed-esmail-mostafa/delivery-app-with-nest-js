@@ -4,6 +4,7 @@ import { PrismaClient } from "../generated/prisma/client.js";
 import { admin, bearer, jwt } from "better-auth/plugins";
 
 export function createAuth(prisma: PrismaClient) {
+    const isProduction = process.env.NODE_ENV === "production";
     return betterAuth({
 
         appName: "Riva",
@@ -70,7 +71,21 @@ export function createAuth(prisma: PrismaClient) {
         advanced: {
             database: {
                 generateId: "uuid"
-            }
+            },
+            // useSecureCookies: isProduction,
+
+
+            useSecureCookies: true,
+
+            defaultCookieAttributes: {
+                sameSite: "none",
+                secure: true,
+                httpOnly: true,
+            },
+
+            crossOriginCookies: {
+                enabled: true,
+            },
         }
     });
 }
