@@ -4,6 +4,7 @@ import { CreateStoreDto } from './dto/create-store.dto';
 import { generateSlug } from 'src/lib/slug';
 import { UpdateStoreDto } from './dto/update-store.dto';
 import { paginate } from 'src/lib/paginate';
+import { success } from 'better-auth';
 
 @Injectable()
 export class StoresService {
@@ -44,94 +45,109 @@ export class StoresService {
 
 
 
-   
-// async findAll(query: any) {
-//     const page = Math.max(1, Number(query.page) || 1);
-//     const limit = Math.min(100, Math.max(1, Number(query.limit) || 10));
 
-//     const search = query.search?.trim() || undefined;
+    // async findAll(query: any) {
+    //     const page = Math.max(1, Number(query.page) || 1);
+    //     const limit = Math.min(100, Math.max(1, Number(query.limit) || 10));
 
-//     const where = search
-//         ? {
-//             OR: [
-//                 { name: { contains: search } },
-//                 { slug: { contains: search } },
-//                 { address: { contains: search } },
-//                 { phone: { contains: search } },
-//             ],
-//         }
-//         : {};
+    //     const search = query.search?.trim() || undefined;
 
-//     const [data, total] = await this.prisma.$transaction([
-//         this.prisma.store.findMany({
-//             where,
-//             orderBy: [
-//                 { createdAt: 'desc' },
-//                 { id: 'desc' },
-//             ],
-//             skip: (page - 1) * limit,
-//             take: limit,
-//         }),
+    //     const where = search
+    //         ? {
+    //             OR: [
+    //                 { name: { contains: search } },
+    //                 { slug: { contains: search } },
+    //                 { address: { contains: search } },
+    //                 { phone: { contains: search } },
+    //             ],
+    //         }
+    //         : {};
 
-//         this.prisma.store.count({ where }),
-//     ]);
+    //     const [data, total] = await this.prisma.$transaction([
+    //         this.prisma.store.findMany({
+    //             where,
+    //             orderBy: [
+    //                 { createdAt: 'desc' },
+    //                 { id: 'desc' },
+    //             ],
+    //             skip: (page - 1) * limit,
+    //             take: limit,
+    //         }),
 
-//     const totalPages = Math.ceil(total / limit);
+    //         this.prisma.store.count({ where }),
+    //     ]);
 
-//     return {
-//         success: true,
-//         data,
-//         pagination: {
-//             total,
-//             page,
-//             limit,
-//             totalPages,
-//             hasNextPage: page < totalPages,
-//             hasPreviousPage: page > 1,
-//             nextPage: page < totalPages ? page + 1 : null,
-//             previousPage: page > 1 ? page - 1 : null,
-//         },
-//     };
-// }
+    //     const totalPages = Math.ceil(total / limit);
 
-
+    //     return {
+    //         success: true,
+    //         data,
+    //         pagination: {
+    //             total,
+    //             page,
+    //             limit,
+    //             totalPages,
+    //             hasNextPage: page < totalPages,
+    //             hasPreviousPage: page > 1,
+    //             nextPage: page < totalPages ? page + 1 : null,
+    //             previousPage: page > 1 ? page - 1 : null,
+    //         },
+    //     };
+    // }
 
 
 
-async findAll(query: any) {
-    const search = query.search?.trim() || undefined;
 
-    const where = search
-        ? {
-            OR: [
-                { name: { contains: search } },
-                { slug: { contains: search } },
-                { address: { contains: search } },
-                { phone: { contains: search } },
-            ],
+
+    async findAll(query: any) {
+        const search = query.search?.trim() || undefined;
+
+        const where = search
+            ? {
+                OR: [
+                    { name: { contains: search } },
+                    { slug: { contains: search } },
+                    { address: { contains: search } },
+                    { phone: { contains: search } },
+                ],
+            }
+            : {};
+
+        return {
+            success: true,
+            ...(await paginate(
+                query,
+                ({ skip, take }) =>
+                    this.prisma.store.findMany({
+                        where,
+                        orderBy: [
+                            { createdAt: 'desc' },
+                            { id: 'desc' },
+                        ],
+                        skip,
+                        take,
+                    }),
+                () => this.prisma.store.count({ where }),
+            )),
+        };
+    }
+
+
+
+    async getStore(slug:string) {
+        const store = await this.prisma.store.findUnique({
+            where: { slug },
+        });
+
+        if (!store) {
+            throw new NotFoundException('Store not found');
         }
-        : {};
 
-    return {
-        success: true,
-        ...(await paginate(
-            query,
-            ({ skip, take }) =>
-                this.prisma.store.findMany({
-                    where,
-                    orderBy: [
-                        { createdAt: 'desc' },
-                        { id: 'desc' },
-                    ],
-                    skip,
-                    take,
-                }),
-            () => this.prisma.store.count({ where }),
-        )),
-    };
-}
-
-
+        return {
+            success: true,
+            data: store
+        }
+    }
 
 
     async update(id: number, dto: UpdateStoreDto) {
@@ -247,21 +263,21 @@ async findAll(query: any) {
     // }
 
 
-    async assignCategoriesToStore( storeId: number, categoryIds: number[] ) {
+    async assignCategoriesToStore(storeId: number, categoryIds: number[]) {
 
         const categories = await this.prisma.category.findMany({
-            where:{
-                id:{
-                    in:categoryIds
+            where: {
+                id: {
+                    in: categoryIds
                 }
             }
         })
-        
-        const data = categories.map((category)=>({
-            storeId:storeId,
-            categoryId:category.id,
-            name:category.name,
-            image:category.image
+
+        const data = categories.map((category) => ({
+            storeId: storeId,
+            categoryId: category.id,
+            name: category.name,
+            image: category.image
         }))
 
         await this.prisma.storeCategory.createMany({
@@ -270,8 +286,8 @@ async findAll(query: any) {
 
 
         const storeCategories = await this.prisma.storeCategory.findMany({
-            where:{
-                storeId:storeId
+            where: {
+                storeId: storeId
             }
         })
 

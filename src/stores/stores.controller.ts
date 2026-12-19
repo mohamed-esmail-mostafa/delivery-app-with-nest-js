@@ -25,16 +25,15 @@ export class StoresController {
         return this.storesService.findAll(query);
     }
 
-    // @AllowAnonymous()
-    // @Get()
-    // findAll(@Req() req: any,) {
-    //      return {
-    //     headers: req.headers,
-    //     cookies: req.cookies,
-    //     authorization: req.headers.authorization,
-    //     user: req.user,
-    // };
-    // }
+
+
+    @AllowAnonymous()
+    @Get(':slug')
+    getStored(@Param('slug') slug:string){
+        return this.storesService.getStore(slug)
+    }
+
+  
 
 
     @AllowAnonymous()
