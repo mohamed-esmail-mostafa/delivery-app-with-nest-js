@@ -186,8 +186,7 @@ export class StoresService {
 
     async getStoreCategories(storeId: number) {
 
-        const store =
-            await this.prisma.store.findUnique({
+        const store = await this.prisma.store.findUnique({
                 where: { id: storeId },
                 include: {
                     storeCategories: {
@@ -206,11 +205,15 @@ export class StoresService {
 
 
 
-        const categories =
-            store.storeCategories.map(
-                item => item.category
-            );
+        // const categories =
+        //     store.storeCategories.map(
+        //         item => item.category
+        //     );
 
+         const categories = store.storeCategories.map(item => ({
+        ...item.category,
+        storeCategoryId: item.id,
+    }));
 
 
         return {

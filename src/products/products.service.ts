@@ -12,6 +12,7 @@ import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 
 import { generateSlug } from 'src/lib/slug';
 import { paginate } from 'src/lib/paginate';
+import { success } from 'better-auth';
 
 @Injectable()
 export class ProductsService {
@@ -153,7 +154,10 @@ export class ProductsService {
         include: this.productInclude,
       });
 
-      return this.formatProduct(createdProduct);
+      return {
+        success:true,
+        data: this.formatProduct(createdProduct)
+      }
     });
   }
 
@@ -246,9 +250,9 @@ export class ProductsService {
   // Find One Product
   // =======================================================
 
-  async findOne(id: number) {
+  async findOne(slug: string) {
     const product = await this.prisma.product.findUnique({
-      where: { id },
+      where: { slug },
       include: this.productInclude,
     });
 
@@ -256,7 +260,10 @@ export class ProductsService {
       throw new NotFoundException('Product not found');
     }
 
-    return this.formatProduct(product);
+    return {
+      success:true,
+      data:this.formatProduct(product)
+    };
   }
 
   // =======================================================

@@ -32,6 +32,13 @@ export function createAuth(prisma: PrismaClient) {
                 emailVerified: "emailVerified",
                 image: "image",
             },
+            additionalFields: {
+                role: {
+                    type: "string",
+                    required: false,
+                    input: false,
+                },
+            },
         },
 
 

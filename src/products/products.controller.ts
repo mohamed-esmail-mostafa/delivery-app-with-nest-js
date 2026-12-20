@@ -3,21 +3,24 @@ import { ProductsService } from './products.service';
 import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
+import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
 
 @Controller('products')
 export class ProductsController {
     constructor(private readonly productService: ProductsService) { }
 
 
+    @AllowAnonymous()
     @Post()
     create(@Body() dto: CreateProductDto) {
         return this.productService.create(dto);
     }
 
 
-    @Get(':id')
-    findOne(@Param('id', ParseIntPipe) id: number) {
-        return this.productService.findOne(id);
+    @AllowAnonymous()
+    @Get(':slug')
+    findOne(@Param('slug') slug: string) {
+        return this.productService.findOne(slug);
     }
 
     @Patch(':id')
