@@ -9,9 +9,9 @@ model Product {
   on_sale           Boolean            @default(false)
   sale_price        Float?
   product_type      String?            @default("simple")
-  isActive         Boolean            @default(true)
-  isFeatured       Boolean            @default(false)
-  isAvailable      Boolean            @default(true)
+  isActive          Boolean            @default(true)
+  isFeatured        Boolean            @default(false)
+  isAvailable       Boolean            @default(true)
   storeId           Int
   categoryId        Int
   storeCategoryId   Int

@@ -29,11 +29,11 @@ export class StoresController {
 
     @AllowAnonymous()
     @Get(':slug')
-    getStored(@Param('slug') slug:string){
+    getStored(@Param('slug') slug: string) {
         return this.storesService.getStore(slug)
     }
 
-  
+
 
 
     @AllowAnonymous()
@@ -44,19 +44,42 @@ export class StoresController {
 
 
 
-
+    // Get Store Categories
     @AllowAnonymous()
     @Get(':id/categories')
     getCategories(@Param('id') id: string) {
         return this.storesService.getStoreCategories(+id);
     }
 
-   @AllowAnonymous()
-   @Post('assign-categories')
+    // Assign categories to store
+    @AllowAnonymous()
+    @Post('assign-categories')
     assignCategories(@Body() dto: AssignCategoriesDto) {
-    return this.storesService.assignCategoriesToStore(
-        dto.storeId,
-        dto.categoryIds,
-    );
-}
+        return this.storesService.assignCategoriesToStore(
+            dto.storeId,
+            dto.categoryIds,
+        );
+    }
+
+    // Get Store That Belongs to Place 
+    // @AllowAnonymous()
+    // @Get('place/:placeId')
+    // getStoresByPlace(
+    //     @Param('placeId', ParseIntPipe) placeId: number,
+    //     @Query() query: any,
+    // ) {
+    //     return this.storesService.getStoresByPlace(placeId, query);
+    // }
+
+
+
+    // Get stores by placeId and optional storeTypeId
+    @AllowAnonymous()
+    @Get('place/:placeId')
+    getStoresByPlace(
+        @Param('placeId', ParseIntPipe) placeId: number,
+        @Query() query: any,
+    ) {
+        return this.storesService.getStoresByPlace(placeId, query);
+    }
 }

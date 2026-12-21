@@ -134,7 +134,7 @@ export class StoresService {
 
 
 
-    async getStore(slug:string) {
+    async getStore(slug: string) {
         const store = await this.prisma.store.findUnique({
             where: { slug },
         });
@@ -187,20 +187,20 @@ export class StoresService {
     async getStoreCategories(storeId: number) {
 
         const store = await this.prisma.store.findUnique({
-                where: { id: storeId },
-                include: {
-                    storeCategories: {
-                        include: {
-                            category: true
-                        },
-                        orderBy: {
-                            createdAt: 'desc'
-                        }
+            where: { id: storeId },
+            include: {
+                storeCategories: {
+                    include: {
+                        category: true
+                    },
+                    orderBy: {
+                        createdAt: 'desc'
                     }
-
                 }
 
-            });
+            }
+
+        });
         if (!store) { throw new NotFoundException('Store not found') }
 
 
@@ -210,10 +210,10 @@ export class StoresService {
         //         item => item.category
         //     );
 
-         const categories = store.storeCategories.map(item => ({
-        ...item.category,
-        storeCategoryId: item.id,
-    }));
+        const categories = store.storeCategories.map(item => ({
+            ...item.category,
+            storeCategoryId: item.id,
+        }));
 
 
         return {
@@ -320,6 +320,90 @@ export class StoresService {
             success: true,
             message: 'Categories assigned successfully',
             data: storeCategories,
+        };
+    }
+
+
+    // Get Store By Place
+    // async getStoresByPlace(placeId: number, query: any) {
+    //     const search = query.search?.trim() || undefined;
+
+    //     const where = {
+    //         placeId,
+    //         ...(search && {
+    //             OR: [
+    //                 { name: { contains: search } },
+    //                 { slug: { contains: search } },
+    //                 { address: { contains: search } },
+    //                 { phone: { contains: search } },
+    //             ],
+    //         }),
+    //     };
+
+    //     return {
+    //         success: true,
+    //         ...(await paginate(
+    //             query,
+    //             ({ skip, take }) =>
+    //                 this.prisma.store.findMany({
+    //                     where,
+    //                     orderBy: [
+    //                         { createdAt: 'desc' },
+    //                         { id: 'desc' },
+    //                     ],
+    //                     skip,
+    //                     take,
+    //                 }),
+    //             () => this.prisma.store.count({ where }),
+    //         )),
+    //     };
+    // }
+
+
+    async getStoresByPlace(placeId: number, query: any) {
+        const search = query.search?.trim() || undefined;
+
+        const storeTypeId = query.storeTypeId
+            ? Number(query.storeTypeId)
+            : undefined;
+
+        const where = {
+            placeId,
+
+            ...(storeTypeId && {
+                storeTypeId,
+            }),
+
+            ...(search && {
+                OR: [
+                    { name: { contains: search } },
+                    { slug: { contains: search } },
+                    { address: { contains: search } },
+                    { phone: { contains: search } },
+                ],
+            }),
+        };
+
+        return {
+            success: true,
+            ...(await paginate(
+                query,
+                ({ skip, take }) =>
+                    this.prisma.store.findMany({
+                        where,
+                        orderBy: [
+                            { createdAt: 'desc' },
+                            { id: 'desc' },
+                        ],
+                        skip,
+                        take,
+                        include: {
+                            storeType: true,
+                            // place: true,
+                        },
+                    }),
+                () => this.prisma.store.count({ where }),
+            )),
         };
     }
 }
