@@ -474,6 +474,90 @@ export class ProductsService {
 
   // Store Bulk products
 
+// async bulkCreate(products: CreateProductDto[]) {
+//   if (!products?.length) {
+//     throw new BadRequestException('Products list cannot be empty');
+//   }
+
+//   const createdProducts = await this.prisma.$transaction(
+//     async (tx) => {
+//       const results: Product[] = [];
+
+//       for (const item of products) {
+//         const {
+//           attributes = [],
+//           name,
+//           storeId,
+//           storeCategoryId,
+//           ...productData
+//         } = item;
+
+//         // 1. Validate store category
+//         const storeCategory = await tx.storeCategory.findFirst({
+//           where: {
+//             id: storeCategoryId,
+//             storeId,
+//           },
+//         });
+
+//         if (!storeCategory) {
+//           throw new BadRequestException(
+//             `Invalid category for product: ${name}`,
+//           );
+//         }
+
+//         // 2. Create product
+//         const product = await tx.product.create({
+//           data: {
+//             ...productData,
+//             name,
+//             storeId,
+//             storeCategoryId,
+//             categoryId: storeCategory.categoryId,
+//             slug: generateSlug(name),
+//           },
+//         });
+
+//         // 3. Attach attributes and save their values
+//         for (const attribute of attributes) {
+//           await tx.productAttribute.create({
+//             data: {
+//               productId: product.id,
+//               attributeId: attribute.attributeId,
+//             },
+//           });
+
+//           if (attribute.values?.length) {
+//             await tx.attributeValue.createMany({
+//               data: attribute.values.map((value) => ({
+//                 productId: product.id,
+//                 attributeId: attribute.attributeId,
+//                 value: value.value,
+//                 price: value.price ?? 0,
+//               })),
+//             });
+//           }
+//         }
+
+//         results.push(product);
+//       }
+
+//       return results;
+//     },
+//   );
+
+//   return {
+//     success: true,
+//     message: 'Products created successfully',
+//     count: createdProducts.length,
+//     data: createdProducts,
+//   };
+// }
+
+
+
+
+
 async bulkCreate(products: CreateProductDto[]) {
   if (!products?.length) {
     throw new BadRequestException('Products list cannot be empty');
@@ -481,8 +565,61 @@ async bulkCreate(products: CreateProductDto[]) {
 
   const createdProducts = await this.prisma.$transaction(
     async (tx) => {
+      // 1. Fetch all categories in one query
+      const categoryIds = [
+        ...new Set(products.map((item) => item.storeCategoryId)),
+      ];
+
+      const storeIds = [
+        ...new Set(products.map((item) => item.storeId)),
+      ];
+
+      const categories = await tx.storeCategory.findMany({
+        where: {
+          id: { in: categoryIds },
+          storeId: { in: storeIds },
+        },
+      });
+
+      // Match category with its exact store
+      const categoryMap = new Map(
+        categories.map((category) => [
+          `${category.storeId}:${category.id}`,
+          category,
+        ]),
+      );
+
+      // Validate all products before creating anything
+      for (const item of products) {
+        const category = categoryMap.get(
+          `${item.storeId}:${item.storeCategoryId}`,
+        );
+
+        if (!category) {
+          throw new BadRequestException(
+            `Invalid category for product: ${item.name}`,
+          );
+        }
+      }
+
       const results: Product[] = [];
 
+      // const productAttributes = [];
+      // const attributeValues = [];
+
+      const productAttributes: {
+  productId: number;
+  attributeId: number;
+}[] = [];
+
+const attributeValues: {
+  productId: number;
+  attributeId: number;
+  value: string;
+  price: number;
+}[] = [];
+
+      // 2. Create products and collect related data
       for (const item of products) {
         const {
           attributes = [],
@@ -492,57 +629,71 @@ async bulkCreate(products: CreateProductDto[]) {
           ...productData
         } = item;
 
-        // 1. Validate store category
-        const storeCategory = await tx.storeCategory.findFirst({
-          where: {
-            id: storeCategoryId,
-            storeId,
-          },
-        });
+        const category = categoryMap.get(
+          `${storeId}:${storeCategoryId}`,
+        )!;
 
-        if (!storeCategory) {
-          throw new BadRequestException(
-            `Invalid category for product: ${name}`,
-          );
-        }
-
-        // 2. Create product
         const product = await tx.product.create({
           data: {
             ...productData,
             name,
             storeId,
             storeCategoryId,
-            categoryId: storeCategory.categoryId,
+            categoryId: category.categoryId,
             slug: generateSlug(name),
           },
         });
 
-        // 3. Attach attributes and save their values
-        for (const attribute of attributes) {
-          await tx.productAttribute.create({
-            data: {
-              productId: product.id,
-              attributeId: attribute.attributeId,
-            },
+        results.push(product);
+
+        // Remove duplicate attribute IDs per product
+        const uniqueAttributes = [
+          ...new Map(
+            attributes.map((attribute) => [
+              attribute.attributeId,
+              attribute,
+            ]),
+          ).values(),
+        ];
+
+        for (const attribute of uniqueAttributes) {
+          productAttributes.push({
+            productId: product.id,
+            attributeId: attribute.attributeId,
           });
 
           if (attribute.values?.length) {
-            await tx.attributeValue.createMany({
-              data: attribute.values.map((value) => ({
+            for (const value of attribute.values) {
+              attributeValues.push({
                 productId: product.id,
                 attributeId: attribute.attributeId,
                 value: value.value,
                 price: value.price ?? 0,
-              })),
-            });
+              });
+            }
           }
         }
+      }
 
-        results.push(product);
+      // 3. Bulk insert product attributes
+      if (productAttributes.length) {
+        await tx.productAttribute.createMany({
+          data: productAttributes,
+        });
+      }
+
+      // 4. Bulk insert attribute values
+      if (attributeValues.length) {
+        await tx.attributeValue.createMany({
+          data: attributeValues,
+        });
       }
 
       return results;
+    },
+    {
+      maxWait: 10000,
+      timeout: 30000,
     },
   );
 
@@ -553,7 +704,6 @@ async bulkCreate(products: CreateProductDto[]) {
     data: createdProducts,
   };
 }
-
 
 
 

@@ -13,7 +13,7 @@ export function generateSlug(name: string): string {
     //     .replace(/^-|-$/g, '');
 
 
-          const baseSlug = name
+    const baseSlug = name
         .trim()
         .toLowerCase()
         // Preserve Arabic and English characters
@@ -25,8 +25,8 @@ export function generateSlug(name: string): string {
         // Remove hyphens from beginning and end
         .replace(/^-|-$/g, '');
 
-        const uniqueSuffix = randomUUID().slice(0, 8);
+    const uniqueSuffix = randomUUID().slice(0, 8);
 
-        return `${baseSlug || 'product'}-${uniqueSuffix}`;
+    return `${baseSlug || 'product'}-${uniqueSuffix}`;
 
 }
