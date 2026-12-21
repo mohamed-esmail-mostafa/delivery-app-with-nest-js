@@ -50,6 +50,8 @@ export type SettingMinAggregateOutputType = {
   maintenance_mode: boolean | null
   maintenance_message: string | null
   order_extra_ratio: string | null
+  currency_ar: string | null
+  currency_en: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -70,6 +72,8 @@ export type SettingMaxAggregateOutputType = {
   maintenance_mode: boolean | null
   maintenance_message: string | null
   order_extra_ratio: string | null
+  currency_ar: string | null
+  currency_en: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -90,6 +94,8 @@ export type SettingCountAggregateOutputType = {
   maintenance_mode: number
   maintenance_message: number
   order_extra_ratio: number
+  currency_ar: number
+  currency_en: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -120,6 +126,8 @@ export type SettingMinAggregateInputType = {
   maintenance_mode?: true
   maintenance_message?: true
   order_extra_ratio?: true
+  currency_ar?: true
+  currency_en?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -140,6 +148,8 @@ export type SettingMaxAggregateInputType = {
   maintenance_mode?: true
   maintenance_message?: true
   order_extra_ratio?: true
+  currency_ar?: true
+  currency_en?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -160,6 +170,8 @@ export type SettingCountAggregateInputType = {
   maintenance_mode?: true
   maintenance_message?: true
   order_extra_ratio?: true
+  currency_ar?: true
+  currency_en?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -267,6 +279,8 @@ export type SettingGroupByOutputType = {
   maintenance_mode: boolean
   maintenance_message: string | null
   order_extra_ratio: string | null
+  currency_ar: string
+  currency_en: string
   createdAt: Date
   updatedAt: Date
   _count: SettingCountAggregateOutputType | null
@@ -310,6 +324,8 @@ export type SettingWhereInput = {
   maintenance_mode?: Prisma.BoolFilter<"Setting"> | boolean
   maintenance_message?: Prisma.StringNullableFilter<"Setting"> | string | null
   order_extra_ratio?: Prisma.StringNullableFilter<"Setting"> | string | null
+  currency_ar?: Prisma.StringFilter<"Setting"> | string
+  currency_en?: Prisma.StringFilter<"Setting"> | string
   createdAt?: Prisma.DateTimeFilter<"Setting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Setting"> | Date | string
 }
@@ -330,6 +346,8 @@ export type SettingOrderByWithRelationInput = {
   maintenance_mode?: Prisma.SortOrder
   maintenance_message?: Prisma.SortOrderInput | Prisma.SortOrder
   order_extra_ratio?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency_ar?: Prisma.SortOrder
+  currency_en?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _relevance?: Prisma.SettingOrderByRelevanceInput
@@ -354,6 +372,8 @@ export type SettingWhereUniqueInput = Prisma.AtLeast<{
   maintenance_mode?: Prisma.BoolFilter<"Setting"> | boolean
   maintenance_message?: Prisma.StringNullableFilter<"Setting"> | string | null
   order_extra_ratio?: Prisma.StringNullableFilter<"Setting"> | string | null
+  currency_ar?: Prisma.StringFilter<"Setting"> | string
+  currency_en?: Prisma.StringFilter<"Setting"> | string
   createdAt?: Prisma.DateTimeFilter<"Setting"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Setting"> | Date | string
 }, "id">
@@ -374,6 +394,8 @@ export type SettingOrderByWithAggregationInput = {
   maintenance_mode?: Prisma.SortOrder
   maintenance_message?: Prisma.SortOrderInput | Prisma.SortOrder
   order_extra_ratio?: Prisma.SortOrderInput | Prisma.SortOrder
+  currency_ar?: Prisma.SortOrder
+  currency_en?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SettingCountOrderByAggregateInput
@@ -402,6 +424,8 @@ export type SettingScalarWhereWithAggregatesInput = {
   maintenance_mode?: Prisma.BoolWithAggregatesFilter<"Setting"> | boolean
   maintenance_message?: Prisma.StringNullableWithAggregatesFilter<"Setting"> | string | null
   order_extra_ratio?: Prisma.StringNullableWithAggregatesFilter<"Setting"> | string | null
+  currency_ar?: Prisma.StringWithAggregatesFilter<"Setting"> | string
+  currency_en?: Prisma.StringWithAggregatesFilter<"Setting"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Setting"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Setting"> | Date | string
 }
@@ -421,6 +445,8 @@ export type SettingCreateInput = {
   maintenance_mode?: boolean
   maintenance_message?: string | null
   order_extra_ratio?: string | null
+  currency_ar?: string
+  currency_en?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -441,6 +467,8 @@ export type SettingUncheckedCreateInput = {
   maintenance_mode?: boolean
   maintenance_message?: string | null
   order_extra_ratio?: string | null
+  currency_ar?: string
+  currency_en?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -460,6 +488,8 @@ export type SettingUpdateInput = {
   maintenance_mode?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maintenance_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order_extra_ratio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency_ar?: Prisma.StringFieldUpdateOperationsInput | string
+  currency_en?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -480,6 +510,8 @@ export type SettingUncheckedUpdateInput = {
   maintenance_mode?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maintenance_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order_extra_ratio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency_ar?: Prisma.StringFieldUpdateOperationsInput | string
+  currency_en?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -500,6 +532,8 @@ export type SettingCreateManyInput = {
   maintenance_mode?: boolean
   maintenance_message?: string | null
   order_extra_ratio?: string | null
+  currency_ar?: string
+  currency_en?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -519,6 +553,8 @@ export type SettingUpdateManyMutationInput = {
   maintenance_mode?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maintenance_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order_extra_ratio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency_ar?: Prisma.StringFieldUpdateOperationsInput | string
+  currency_en?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -539,6 +575,8 @@ export type SettingUncheckedUpdateManyInput = {
   maintenance_mode?: Prisma.BoolFieldUpdateOperationsInput | boolean
   maintenance_message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order_extra_ratio?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currency_ar?: Prisma.StringFieldUpdateOperationsInput | string
+  currency_en?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -565,6 +603,8 @@ export type SettingCountOrderByAggregateInput = {
   maintenance_mode?: Prisma.SortOrder
   maintenance_message?: Prisma.SortOrder
   order_extra_ratio?: Prisma.SortOrder
+  currency_ar?: Prisma.SortOrder
+  currency_en?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -589,6 +629,8 @@ export type SettingMaxOrderByAggregateInput = {
   maintenance_mode?: Prisma.SortOrder
   maintenance_message?: Prisma.SortOrder
   order_extra_ratio?: Prisma.SortOrder
+  currency_ar?: Prisma.SortOrder
+  currency_en?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -609,6 +651,8 @@ export type SettingMinOrderByAggregateInput = {
   maintenance_mode?: Prisma.SortOrder
   maintenance_message?: Prisma.SortOrder
   order_extra_ratio?: Prisma.SortOrder
+  currency_ar?: Prisma.SortOrder
+  currency_en?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -635,6 +679,8 @@ export type SettingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   maintenance_mode?: boolean
   maintenance_message?: boolean
   order_extra_ratio?: boolean
+  currency_ar?: boolean
+  currency_en?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["setting"]>
@@ -657,11 +703,13 @@ export type SettingSelectScalar = {
   maintenance_mode?: boolean
   maintenance_message?: boolean
   order_extra_ratio?: boolean
+  currency_ar?: boolean
+  currency_en?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name_ar" | "name_en" | "description" | "logo" | "logo_id" | "favicon" | "favicon_id" | "email" | "phone" | "address" | "whatsapp" | "maintenance_mode" | "maintenance_message" | "order_extra_ratio" | "createdAt" | "updatedAt", ExtArgs["result"]["setting"]>
+export type SettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name_ar" | "name_en" | "description" | "logo" | "logo_id" | "favicon" | "favicon_id" | "email" | "phone" | "address" | "whatsapp" | "maintenance_mode" | "maintenance_message" | "order_extra_ratio" | "currency_ar" | "currency_en" | "createdAt" | "updatedAt", ExtArgs["result"]["setting"]>
 
 export type $SettingPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Setting"
@@ -682,6 +730,8 @@ export type $SettingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     maintenance_mode: boolean
     maintenance_message: string | null
     order_extra_ratio: string | null
+    currency_ar: string
+    currency_en: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["setting"]>
@@ -1068,6 +1118,8 @@ export interface SettingFieldRefs {
   readonly maintenance_mode: Prisma.FieldRef<"Setting", 'Boolean'>
   readonly maintenance_message: Prisma.FieldRef<"Setting", 'String'>
   readonly order_extra_ratio: Prisma.FieldRef<"Setting", 'String'>
+  readonly currency_ar: Prisma.FieldRef<"Setting", 'String'>
+  readonly currency_en: Prisma.FieldRef<"Setting", 'String'>
   readonly createdAt: Prisma.FieldRef<"Setting", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Setting", 'DateTime'>
 }

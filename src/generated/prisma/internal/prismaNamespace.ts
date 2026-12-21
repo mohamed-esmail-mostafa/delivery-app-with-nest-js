@@ -2095,6 +2095,8 @@ export const SettingScalarFieldEnum = {
   maintenance_mode: 'maintenance_mode',
   maintenance_message: 'maintenance_message',
   order_extra_ratio: 'order_extra_ratio',
+  currency_ar: 'currency_ar',
+  currency_en: 'currency_en',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2351,7 +2353,9 @@ export const SettingOrderByRelevanceFieldEnum = {
   address: 'address',
   whatsapp: 'whatsapp',
   maintenance_message: 'maintenance_message',
-  order_extra_ratio: 'order_extra_ratio'
+  order_extra_ratio: 'order_extra_ratio',
+  currency_ar: 'currency_ar',
+  currency_en: 'currency_en'
 } as const
 
 export type SettingOrderByRelevanceFieldEnum = (typeof SettingOrderByRelevanceFieldEnum)[keyof typeof SettingOrderByRelevanceFieldEnum]

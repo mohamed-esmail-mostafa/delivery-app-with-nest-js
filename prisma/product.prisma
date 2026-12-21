@@ -2,7 +2,7 @@ model Product {
   id                Int                @id @default(autoincrement())
   name              String
   slug              String            @unique
-  image             String?
+  image             String?           @db.LongText
   image_id          String?
   description       String?
   price             Float?

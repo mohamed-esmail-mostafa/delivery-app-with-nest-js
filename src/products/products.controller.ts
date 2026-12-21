@@ -4,6 +4,7 @@ import { CreateProductDto } from './dto/create-product.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { AllowAnonymous } from '@thallesp/nestjs-better-auth';
+import { BulkCreateProductsDto } from './dto/bulk-create-products.dto';
 
 @Controller('products')
 export class ProductsController {
@@ -15,6 +16,12 @@ export class ProductsController {
     create(@Body() dto: CreateProductDto) {
         return this.productService.create(dto);
     }
+
+
+     @Post('bulk')
+  bulkCreate(@Body() dto: BulkCreateProductsDto) {
+    return this.productService.bulkCreate(dto.products);
+  }
 
 
     @AllowAnonymous()
@@ -60,5 +67,23 @@ export class ProductsController {
         @Query() query: PaginationQueryDto,
     ) {
         return this.productService.findByStore(storeId, query);
+    }
+
+
+
+
+    // Get products by placeId with optional storeTypeId
+    @AllowAnonymous()
+    @Get('place/:placeId')
+    findByPlace(
+        @Param('placeId', ParseIntPipe) placeId: number,
+        @Query() query: PaginationQueryDto,
+        @Query('storeTypeId') storeTypeId?: string,
+    ) {
+        return this.productService.findByPlace(
+            placeId,
+            query,
+            storeTypeId ? Number(storeTypeId) : undefined,
+        );
     }
 }

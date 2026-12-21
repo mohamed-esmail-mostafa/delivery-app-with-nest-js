@@ -20,7 +20,7 @@ export class PrismaService extends PrismaClient implements OnModuleInit, OnModul
                 ? false
                 : true,
             connectionLimit: 5,
-            connectTimeout: 10000,
+            connectTimeout: 20000,
         });
         super({ adapter, log: ['info', 'warn', 'error'] });
     }

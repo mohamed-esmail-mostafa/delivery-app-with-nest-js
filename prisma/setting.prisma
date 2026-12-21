@@ -12,11 +12,15 @@ model Setting {
   phone               String?
   address             String?
   whatsapp            String?
-  maintenance_mode    Boolean  @default(false)
+  maintenance_mode    Boolean @default(false)
   maintenance_message String?
   order_extra_ratio   String?
-  createdAt           DateTime @default(now())
-  updatedAt           DateTime @updatedAt
+
+  currency_ar String @default("ج.م")
+  currency_en String @default("EGP")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@map("settings")
 }

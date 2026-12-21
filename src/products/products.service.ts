@@ -1,8 +1,14 @@
 
 import {
+  BadRequestException,
+  Get,
   Injectable,
   NotFoundException,
+  Param,
+  ParseIntPipe,
+  Query,
 } from '@nestjs/common';
+import { Product } from 'src/generated/prisma/client';
 
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateProductDto } from './dto/create-product.dto';
@@ -13,10 +19,11 @@ import { PaginationQueryDto } from 'src/common/dto/pagination-query.dto';
 import { generateSlug } from 'src/lib/slug';
 import { paginate } from 'src/lib/paginate';
 import { success } from 'better-auth';
+import { AllowAnonymous } from 'node_modules/@thallesp/nestjs-better-auth/dist';
 
 @Injectable()
 export class ProductsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   // =======================================================
   // Product Include
@@ -155,7 +162,7 @@ export class ProductsService {
       });
 
       return {
-        success:true,
+        success: true,
         data: this.formatProduct(createdProduct)
       }
     });
@@ -171,12 +178,12 @@ export class ProductsService {
 
     const where = search
       ? {
-          OR: [
-            { name: { contains: search } },
-            { slug: { contains: search } },
-            { description: { contains: search } },
-          ],
-        }
+        OR: [
+          { name: { contains: search } },
+          { slug: { contains: search } },
+          { description: { contains: search } },
+        ],
+      }
       : {};
 
     const result = await paginate(
@@ -261,8 +268,8 @@ export class ProductsService {
     }
 
     return {
-      success:true,
-      data:this.formatProduct(product)
+      success: true,
+      data: this.formatProduct(product)
     };
   }
 
@@ -291,9 +298,9 @@ export class ProductsService {
       const storeCategory = await this.getStoreCategory(
         tx,
         productData.storeCategoryId ??
-          existingProduct.storeCategoryId,
+        existingProduct.storeCategoryId,
         productData.storeId ??
-          existingProduct.storeId,
+        existingProduct.storeId,
       );
 
       // Update product data
@@ -396,4 +403,159 @@ export class ProductsService {
   async toggleAvailable(id: number) {
     return this.toggleField(id, 'isAvailable');
   }
+
+
+
+
+
+  // =======================================================
+  // Find Products By Place
+  // =======================================================
+
+  async findByPlace(
+    placeId: number,
+    query: PaginationQueryDto,
+    storeTypeId?: number,
+  ) {
+    const { page, limit } = query;
+    const search = query.search?.trim();
+
+    if (
+      storeTypeId !== undefined &&
+      (!Number.isInteger(storeTypeId) || storeTypeId < 1)
+    ) {
+      throw new BadRequestException('Invalid storeTypeId');
+    }
+
+    const where = {
+      store: {
+        is: {
+          placeId,
+          ...(storeTypeId !== undefined && {
+            storeTypeId,
+          }),
+        },
+      },
+
+      ...(search && {
+        OR: [
+          { name: { contains: search } },
+          { slug: { contains: search } },
+          { description: { contains: search } },
+        ],
+      }),
+    };
+
+    const result = await paginate(
+      { page, limit },
+
+      (args) =>
+        this.prisma.product.findMany({
+          ...args,
+          where,
+          include: this.productInclude,
+          orderBy: {
+            createdAt: 'desc',
+          },
+        }),
+
+      () => this.prisma.product.count({ where }),
+    );
+
+    return {
+      success: true,
+      ...result,
+      data: this.formatProducts(result.data),
+    };
+  }
+
+
+
+
+  // Store Bulk products
+
+async bulkCreate(products: CreateProductDto[]) {
+  if (!products?.length) {
+    throw new BadRequestException('Products list cannot be empty');
+  }
+
+  const createdProducts = await this.prisma.$transaction(
+    async (tx) => {
+      const results: Product[] = [];
+
+      for (const item of products) {
+        const {
+          attributes = [],
+          name,
+          storeId,
+          storeCategoryId,
+          ...productData
+        } = item;
+
+        // 1. Validate store category
+        const storeCategory = await tx.storeCategory.findFirst({
+          where: {
+            id: storeCategoryId,
+            storeId,
+          },
+        });
+
+        if (!storeCategory) {
+          throw new BadRequestException(
+            `Invalid category for product: ${name}`,
+          );
+        }
+
+        // 2. Create product
+        const product = await tx.product.create({
+          data: {
+            ...productData,
+            name,
+            storeId,
+            storeCategoryId,
+            categoryId: storeCategory.categoryId,
+            slug: generateSlug(name),
+          },
+        });
+
+        // 3. Attach attributes and save their values
+        for (const attribute of attributes) {
+          await tx.productAttribute.create({
+            data: {
+              productId: product.id,
+              attributeId: attribute.attributeId,
+            },
+          });
+
+          if (attribute.values?.length) {
+            await tx.attributeValue.createMany({
+              data: attribute.values.map((value) => ({
+                productId: product.id,
+                attributeId: attribute.attributeId,
+                value: value.value,
+                price: value.price ?? 0,
+              })),
+            });
+          }
+        }
+
+        results.push(product);
+      }
+
+      return results;
+    },
+  );
+
+  return {
+    success: true,
+    message: 'Products created successfully',
+    count: createdProducts.length,
+    data: createdProducts,
+  };
+}
+
+
+
+
+
 }
