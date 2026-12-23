@@ -1968,6 +1968,7 @@ export const OrderGroupScalarFieldEnum = {
   id: 'id',
   group_code: 'group_code',
   userId: 'userId',
+  unique_number: 'unique_number',
   customer_name: 'customer_name',
   phone: 'phone',
   delivery_address: 'delivery_address',
@@ -2289,6 +2290,7 @@ export type JwksOrderByRelevanceFieldEnum = (typeof JwksOrderByRelevanceFieldEnu
 export const OrderGroupOrderByRelevanceFieldEnum = {
   group_code: 'group_code',
   userId: 'userId',
+  unique_number: 'unique_number',
   customer_name: 'customer_name',
   phone: 'phone',
   delivery_address: 'delivery_address',

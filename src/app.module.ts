@@ -18,6 +18,7 @@ import { UsersModule } from './users/users.module';
 import { AttributesModule } from './attributes/attributes.module';
 import { ProductsModule } from './products/products.module';
 import { MediaModule } from './media/media.module';
+import { OrdersModule } from './orders/orders.module';
 
 
 @Module({
@@ -46,6 +47,7 @@ import { MediaModule } from './media/media.module';
     AttributesModule,
     ProductsModule,
     MediaModule,
+    OrdersModule,
     
   ],
   controllers: [AppController],

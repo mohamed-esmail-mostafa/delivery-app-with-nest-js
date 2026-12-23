@@ -42,6 +42,7 @@ export type OrderGroupMinAggregateOutputType = {
   id: number | null
   group_code: string | null
   userId: string | null
+  unique_number: string | null
   customer_name: string | null
   phone: string | null
   delivery_address: string | null
@@ -59,6 +60,7 @@ export type OrderGroupMaxAggregateOutputType = {
   id: number | null
   group_code: string | null
   userId: string | null
+  unique_number: string | null
   customer_name: string | null
   phone: string | null
   delivery_address: string | null
@@ -76,6 +78,7 @@ export type OrderGroupCountAggregateOutputType = {
   id: number
   group_code: number
   userId: number
+  unique_number: number
   customer_name: number
   phone: number
   delivery_address: number
@@ -107,6 +110,7 @@ export type OrderGroupMinAggregateInputType = {
   id?: true
   group_code?: true
   userId?: true
+  unique_number?: true
   customer_name?: true
   phone?: true
   delivery_address?: true
@@ -124,6 +128,7 @@ export type OrderGroupMaxAggregateInputType = {
   id?: true
   group_code?: true
   userId?: true
+  unique_number?: true
   customer_name?: true
   phone?: true
   delivery_address?: true
@@ -141,6 +146,7 @@ export type OrderGroupCountAggregateInputType = {
   id?: true
   group_code?: true
   userId?: true
+  unique_number?: true
   customer_name?: true
   phone?: true
   delivery_address?: true
@@ -245,6 +251,7 @@ export type OrderGroupGroupByOutputType = {
   id: number
   group_code: string
   userId: string | null
+  unique_number: string | null
   customer_name: string | null
   phone: string | null
   delivery_address: string | null
@@ -285,6 +292,7 @@ export type OrderGroupWhereInput = {
   id?: Prisma.IntFilter<"OrderGroup"> | number
   group_code?: Prisma.StringFilter<"OrderGroup"> | string
   userId?: Prisma.StringNullableFilter<"OrderGroup"> | string | null
+  unique_number?: Prisma.StringNullableFilter<"OrderGroup"> | string | null
   customer_name?: Prisma.StringNullableFilter<"OrderGroup"> | string | null
   phone?: Prisma.StringNullableFilter<"OrderGroup"> | string | null
   delivery_address?: Prisma.StringNullableFilter<"OrderGroup"> | string | null
@@ -303,6 +311,7 @@ export type OrderGroupOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   group_code?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  unique_number?: Prisma.SortOrderInput | Prisma.SortOrder
   customer_name?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   delivery_address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -321,6 +330,7 @@ export type OrderGroupOrderByWithRelationInput = {
 export type OrderGroupWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   group_code?: string
+  unique_number?: string
   AND?: Prisma.OrderGroupWhereInput | Prisma.OrderGroupWhereInput[]
   OR?: Prisma.OrderGroupWhereInput[]
   NOT?: Prisma.OrderGroupWhereInput | Prisma.OrderGroupWhereInput[]
@@ -337,12 +347,13 @@ export type OrderGroupWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"OrderGroup"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OrderGroup"> | Date | string
   orders?: Prisma.OrderListRelationFilter
-}, "id" | "group_code">
+}, "id" | "group_code" | "unique_number">
 
 export type OrderGroupOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   group_code?: Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  unique_number?: Prisma.SortOrderInput | Prisma.SortOrder
   customer_name?: Prisma.SortOrderInput | Prisma.SortOrder
   phone?: Prisma.SortOrderInput | Prisma.SortOrder
   delivery_address?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -368,6 +379,7 @@ export type OrderGroupScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"OrderGroup"> | number
   group_code?: Prisma.StringWithAggregatesFilter<"OrderGroup"> | string
   userId?: Prisma.StringNullableWithAggregatesFilter<"OrderGroup"> | string | null
+  unique_number?: Prisma.StringNullableWithAggregatesFilter<"OrderGroup"> | string | null
   customer_name?: Prisma.StringNullableWithAggregatesFilter<"OrderGroup"> | string | null
   phone?: Prisma.StringNullableWithAggregatesFilter<"OrderGroup"> | string | null
   delivery_address?: Prisma.StringNullableWithAggregatesFilter<"OrderGroup"> | string | null
@@ -384,6 +396,7 @@ export type OrderGroupScalarWhereWithAggregatesInput = {
 export type OrderGroupCreateInput = {
   group_code: string
   userId?: string | null
+  unique_number?: string | null
   customer_name?: string | null
   phone?: string | null
   delivery_address?: string | null
@@ -402,6 +415,7 @@ export type OrderGroupUncheckedCreateInput = {
   id?: number
   group_code: string
   userId?: string | null
+  unique_number?: string | null
   customer_name?: string | null
   phone?: string | null
   delivery_address?: string | null
@@ -419,6 +433,7 @@ export type OrderGroupUncheckedCreateInput = {
 export type OrderGroupUpdateInput = {
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -437,6 +452,7 @@ export type OrderGroupUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -455,6 +471,7 @@ export type OrderGroupCreateManyInput = {
   id?: number
   group_code: string
   userId?: string | null
+  unique_number?: string | null
   customer_name?: string | null
   phone?: string | null
   delivery_address?: string | null
@@ -471,6 +488,7 @@ export type OrderGroupCreateManyInput = {
 export type OrderGroupUpdateManyMutationInput = {
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -488,6 +506,7 @@ export type OrderGroupUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -511,6 +530,7 @@ export type OrderGroupCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   group_code?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  unique_number?: Prisma.SortOrder
   customer_name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   delivery_address?: Prisma.SortOrder
@@ -534,6 +554,7 @@ export type OrderGroupMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   group_code?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  unique_number?: Prisma.SortOrder
   customer_name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   delivery_address?: Prisma.SortOrder
@@ -551,6 +572,7 @@ export type OrderGroupMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   group_code?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  unique_number?: Prisma.SortOrder
   customer_name?: Prisma.SortOrder
   phone?: Prisma.SortOrder
   delivery_address?: Prisma.SortOrder
@@ -616,6 +638,7 @@ export type OrderGroupUpdateOneRequiredWithoutOrdersNestedInput = {
 export type OrderGroupCreateWithoutOrdersInput = {
   group_code: string
   userId?: string | null
+  unique_number?: string | null
   customer_name?: string | null
   phone?: string | null
   delivery_address?: string | null
@@ -633,6 +656,7 @@ export type OrderGroupUncheckedCreateWithoutOrdersInput = {
   id?: number
   group_code: string
   userId?: string | null
+  unique_number?: string | null
   customer_name?: string | null
   phone?: string | null
   delivery_address?: string | null
@@ -665,6 +689,7 @@ export type OrderGroupUpdateToOneWithWhereWithoutOrdersInput = {
 export type OrderGroupUpdateWithoutOrdersInput = {
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -682,6 +707,7 @@ export type OrderGroupUncheckedUpdateWithoutOrdersInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   group_code?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  unique_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customer_name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   delivery_address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -730,6 +756,7 @@ export type OrderGroupSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   id?: boolean
   group_code?: boolean
   userId?: boolean
+  unique_number?: boolean
   customer_name?: boolean
   phone?: boolean
   delivery_address?: boolean
@@ -751,6 +778,7 @@ export type OrderGroupSelectScalar = {
   id?: boolean
   group_code?: boolean
   userId?: boolean
+  unique_number?: boolean
   customer_name?: boolean
   phone?: boolean
   delivery_address?: boolean
@@ -764,7 +792,7 @@ export type OrderGroupSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderGroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "group_code" | "userId" | "customer_name" | "phone" | "delivery_address" | "areaId" | "area_name" | "delivery_fee" | "payment_method" | "status" | "deliveredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["orderGroup"]>
+export type OrderGroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "group_code" | "userId" | "unique_number" | "customer_name" | "phone" | "delivery_address" | "areaId" | "area_name" | "delivery_fee" | "payment_method" | "status" | "deliveredAt" | "createdAt" | "updatedAt", ExtArgs["result"]["orderGroup"]>
 export type OrderGroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   orders?: boolean | Prisma.OrderGroup$ordersArgs<ExtArgs>
   _count?: boolean | Prisma.OrderGroupCountOutputTypeDefaultArgs<ExtArgs>
@@ -779,6 +807,7 @@ export type $OrderGroupPayload<ExtArgs extends runtime.Types.Extensions.Internal
     id: number
     group_code: string
     userId: string | null
+    unique_number: string | null
     customer_name: string | null
     phone: string | null
     delivery_address: string | null
@@ -1163,6 +1192,7 @@ export interface OrderGroupFieldRefs {
   readonly id: Prisma.FieldRef<"OrderGroup", 'Int'>
   readonly group_code: Prisma.FieldRef<"OrderGroup", 'String'>
   readonly userId: Prisma.FieldRef<"OrderGroup", 'String'>
+  readonly unique_number: Prisma.FieldRef<"OrderGroup", 'String'>
   readonly customer_name: Prisma.FieldRef<"OrderGroup", 'String'>
   readonly phone: Prisma.FieldRef<"OrderGroup", 'String'>
   readonly delivery_address: Prisma.FieldRef<"OrderGroup", 'String'>
