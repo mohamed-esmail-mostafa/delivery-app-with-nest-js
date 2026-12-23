@@ -50,4 +50,12 @@ export class AreasController {
             limit ? Number(limit) : 10,
         );
     }
+
+
+    @AllowAnonymous()
+    @Get('place/:slug')
+    getAreasByPlace(@Param('slug')
+        slug: string){
+        return this.areasService.getAreasByPlace(slug)
+    }
 }

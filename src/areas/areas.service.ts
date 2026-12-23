@@ -4,6 +4,7 @@ import { CreateAreaDto } from './dto/create-area.dto';
 import { UpdateAreaDto } from './dto/update-area.dto';
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { generateSlug } from 'src/lib/slug';
+import { success } from 'better-auth';
 
 @Injectable()
 export class AreasService {
@@ -12,14 +13,14 @@ export class AreasService {
 
 
 
-     async create(dto: CreateAreaDto) {
+    async create(dto: CreateAreaDto) {
         const area = await this.prisma.area.create({
             data: {
-               placeId:dto.placeId,
-               name:dto.name,
-               slug : generateSlug(dto.name),
-               area_code:dto.area_code ,
-               price:dto.price
+                placeId: dto.placeId,
+                name: dto.name,
+                slug: generateSlug(dto.name),
+                area_code: dto.area_code,
+                price: dto.price
             },
         });
 
@@ -114,30 +115,30 @@ export class AreasService {
 
 
 
-   async update(id: number, dto: UpdateAreaDto) {
-    const area = await this.prisma.area.findUnique({
-        where: { id },
-    });
+    async update(id: number, dto: UpdateAreaDto) {
+        const area = await this.prisma.area.findUnique({
+            where: { id },
+        });
 
-    if (!area) {
-        throw new NotFoundException('Area not found');
+        if (!area) {
+            throw new NotFoundException('Area not found');
+        }
+
+        const updated = await this.prisma.area.update({
+            where: { id },
+            data: {
+                ...dto,
+                ...(dto.name && {
+                    slug: generateSlug(dto.name),
+                }),
+            },
+        });
+
+        return {
+            success: true,
+            data: updated,
+        };
     }
-
-    const updated = await this.prisma.area.update({
-        where: { id },
-        data: {
-            ...dto,
-            ...(dto.name && {
-                slug: generateSlug(dto.name),
-            }),
-        },
-    });
-
-    return {
-        success: true,
-        data: updated,
-    };
-}
 
 
     async delete(id: number) {
@@ -157,5 +158,24 @@ export class AreasService {
             success: true,
             message: 'Area deleted successfully',
         };
+    }
+
+
+    async getAreasByPlace(slug:string){
+        const place = await this.prisma.place.findUnique({
+            where:{
+                slug:slug
+            }
+        })
+        const areas = await this.prisma.area.findMany({
+            where:{
+             placeId:place?.id
+            }
+        })
+
+        return {
+            success:true,
+            data:areas
+        }
     }
 }
